@@ -11,6 +11,13 @@ DEFAULT_URL = "https://quotes.toscrape.com/"
 HEADERS = {"User-Agent": "SynentTask8Scraper/1.0"}
 
 
+def clean_quote(text):
+    text = text.replace("\ufffd", '"')
+    text = text.replace("\u201c", '"').replace("\u201d", '"')
+    text = text.replace("\u2018", "'").replace("\u2019", "'")
+    return text
+
+
 def scrape_quotes(url, max_pages=10):
     """Scrape quotes and follow the site's next-page links."""
     records = []
@@ -20,6 +27,7 @@ def scrape_quotes(url, max_pages=10):
     while current_url and pages_scraped < max_pages:
         response = requests.get(current_url, headers=HEADERS, timeout=15)
         response.raise_for_status()
+        response.encoding = "utf-8"
         soup = BeautifulSoup(response.text, "html.parser")
 
         for item in soup.select("div.quote"):
@@ -28,7 +36,7 @@ def scrape_quotes(url, max_pages=10):
             tags = [tag.get_text(strip=True) for tag in item.select("a.tag")]
             if text and author:
                 records.append({
-                    "quote": text.get_text(strip=True),
+                    "quote": clean_quote(text.get_text(strip=True)),
                     "author": author.get_text(strip=True),
                     "tags": tags,
                 })
