@@ -1,0 +1,4 @@
+__pycache__/
+*.py[cod]
+scraped_quotes.csv
+scraped_quotes.json
