@@ -54,6 +54,12 @@ python scraper.py "https://quotes.toscrape.com/" --format csv --output my_quotes
 
 CSV and JSON files contain `quote`, `author`, and `tags`.
 
+## Demo Output
+
+[View demo_output.json](demo_output.json)
+
+The demo file contains 20 scraped records from two pages.
+
 ## Note
 
 Only scrape websites you are authorized to access and review the target site's terms and robots policy.
